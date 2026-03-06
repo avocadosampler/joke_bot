@@ -1,0 +1,4 @@
+flask
+chromadb
+python-dotenv
+openai
