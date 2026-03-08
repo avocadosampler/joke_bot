@@ -14,17 +14,29 @@ A chatbot application that tells jokes using RAG (Retrieval-Augmented Generation
 OPENROUTER_API_KEY=your_api_key_here
 ```
 
-2. Build the Docker image:
+2. Generate the jokes dataset:
+```bash
+python retreive_data.py
+```
+This script fetches jokes from the JokeAPI and stores them in `jokes_db.csv`. By default, it retrieves 100 jokes.
+
+3. Create the ChromaDB vector database:
+```bash
+python chunker.py
+```
+This script reads the `jokes_db.csv` file, processes each joke into searchable chunks with metadata, and stores them in the ChromaDB vector database for retrieval.
+
+4. Build the Docker image:
 ```bash
 docker build -t joke_bot .
 ```
 
-3. Run the container:
+5. Run the container:
 ```bash
 docker run -p 5000:5000 --env-file .env joke_bot
 ```
 
-4. Open your browser and navigate to:
+6. Open your browser and navigate to:
 ```
 http://localhost:5000
 ```
